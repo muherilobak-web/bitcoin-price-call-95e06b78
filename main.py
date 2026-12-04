@@ -3,24 +3,25 @@
 
 Writes a single deterministic BTC/USD forecast (at most 280 characters)
 to /output/entry.txt. No network, no external files, no randomness:
-every run writes the exact same bytes.
+every run writes byte-identical output.
 """
 
 import os
 
-ENTRY = (
-    "BTC/USD $54,750 at 21:00 WIB 5 Dec 2026. "
-    "RSI 19 is extreme oversold, after crashing 11% in 24h, "
-    "bouncing off the $50,700 low; a soft NFP tonight (below 86k) weakens "
-    "the dollar and lifts BTC to first resistance $54,760. "
-    "Call breaks on a close below $50,670."
+ENTRY_TEXT = (
+    "BTC/USD $55,200 by 21:00 WIB, 5 Dec 2026. "
+    "Daily RSI 19 is extreme oversold after the 11% quantum-driven crash; "
+    "buyers reclaimed $51,176 support and the bounce breaks $54,759 resistance. "
+    "Wrong if the daily close breaks $51,176 or NFP beats 86k by far."
 )
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
+    output_dir = "/output"
+    os.makedirs(output_dir, exist_ok=True)
+    output_path = os.path.join(output_dir, "entry.txt")
+    with open(output_path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(ENTRY_TEXT)
 
 
 if __name__ == "__main__":
